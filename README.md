@@ -26,13 +26,22 @@ The header and footer are repeated on every page, so a menu change has to be mad
 - [ ] Remove the remaining "concept" wording on the home, portfolio and project pages.
 - [ ] Delete `<meta name="robots" content="noindex, nofollow">` from every page, so search engines can list the site.
 - [ ] Find and replace the sample name, phone and email in the `.html` files too. Link previews read those before `settings.js` runs.
-- [ ] Change the `og:url` and `og:image` lines to the new web address. They currently point to `rivaltomedia.github.io/IRONWOODDEMOSITE`. Replace `images/share.jpg` as well.
+- [ ] Change the `og:url` and `og:image` lines to the new web address. They currently point to `ironwood.rivaltomedia.com`. Replace `images/share.jpg` as well.
 - [ ] **Connect the consultation form.** It doesn't send anything yet, even with demo mode off.
 - [ ] Add the client's real licenses, insurance, team and reviews to the About page.
 - [ ] Have the client confirm every promise, timeline and technical claim.
 
-## Put it on GitHub Pages
 
-Create a repository named `IRONWOODDEMOSITE`, so the link previews work without changes.
-Drag everything in this folder into the upload page, including the `images` and `fonts` folders.
-Then go to **Settings > Pages** and choose the main branch.
+## Put it online (Cloudflare)
+
+This demo is published by Cloudflare from its GitHub repository, at **https://ironwood.rivaltomedia.com/**. The repository can be private: Cloudflare reads it directly.
+
+- `wrangler.jsonc` holds the Cloudflare settings. The Worker is named `ironwood-demo`, and the name must match the project in the Cloudflare dashboard.
+- `.assetsignore` keeps the README, notes and settings files from being published as web pages.
+
+To set it up:
+1. Upload everything inside this folder to the repository (Ctrl + A, then drag in), and commit.
+2. In Cloudflare, go to **Workers & Pages > Create application > Import a repository**. Pick the repository, name the project `ironwood-demo`, leave the build command empty, and keep the deploy command as `npx wrangler deploy`.
+3. When the deploy finishes, open the Worker, go to **Settings > Domains & Routes > Add > Custom domain**, and enter `ironwood.rivaltomedia.com`.
+
+After that, every commit to the repository updates the live demo.
